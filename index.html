@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-left">
+      <span class="nav-logo">⚡ TaskFlow Pro</span>
+    </div>
+    <div class="nav-right">
+      <span class="nav-stats">🍅 <strong id="pomoCount">0</strong> sessions</span>
+      <button id="themeToggle" class="icon-btn">🌙</button>
+    </div>
+  </header>
+
+  <!-- ROW 2: Search+Filter | Add Task -->
+  <div class="top-row">
+    <!-- Search & Filter -->
+    <div class="search-filter-panel">
+      <input type="text" id="searchInput" placeholder="🔍 Search tasks...">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Done</button>
+        <button class="filter-btn" data-filter="high">🔴</button>
+        <button class="filter-btn" data-filter="medium">🟡</button>
+        <button class="filter-btn" data-filter="low">🟢</button>
+      </div>
+    </div>
+
+    <!-- Add Task -->
+    <div class="add-task-panel">
+      <input type="text" id="todoInput" placeholder="Add new task...">
+      <div class="add-task-meta">
+        <select id="prioritySelect">
+          <option value="high">🔴 High</option>
+          <option value="medium" selected>🟡 Medium</option>
+          <option value="low">🟢 Low</option>
+        </select>
+        <input type="date" id="dueDateInput">
+        <button id="addBtn">+ Add</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROW 3: Pomodoro | Task List -->
+  <div class="main-row">
+
+    <!-- LEFT: Pomodoro -->
+    <aside class="pomodoro-panel">
+      <h2 class="panel-title">🍅 Pomodoro</h2>
+
+      <div class="pomo-modes">
+        <button class="pomo-mode-btn active" data-mode="work">Work</button>
+        <button class="pomo-mode-btn" data-mode="short">Short</button>
+        <button class="pomo-mode-btn" data-mode="long">Long</button>
+      </div>
+
+      <div class="pomo-display">
+        <svg class="pomo-ring" viewBox="0 0 200 200">
+          <circle class="pomo-ring-bg" cx="100" cy="100" r="80"/>
+          <circle class="pomo-ring-fill" id="pomoRingFill" cx="100" cy="100" r="80"/>
+        </svg>
+        <div class="pomo-time-text">
+          <span id="pomoTime">25:00</span>
+          <span class="pomo-label" id="pomoLabel">Focus Time</span>
+        </div>
+      </div>
+
+      <div class="pomo-controls">
+        <button id="pomoStart" class="pomo-btn start">▶ Start</button>
+        <button id="pomoReset" class="pomo-btn reset">↺</button>
+      </div>
+
+      <div class="pomo-stats">
+        <div class="stat-box">
+          <span>Total</span>
+          <strong id="pomoCountSide">0</strong>
+        </div>
+        <div class="stat-box">
+          <span>Today</span>
+          <strong id="pomoToday">0</strong>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT: Task List -->
+    <main class="tasks-panel">
+      <div class="tasks-header">
+        <span id="taskCount">0 tasks left</span>
+        <button id="clearCompleted">Clear Completed</button>
+      </div>
+      <ul id="todoList"></ul>
+    </main>
+
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal">
+      <h3>✏️ Edit Task</h3>
+      <input type="text" id="editInput" placeholder="Task title...">
+      <select id="editPriority">
+        <option value="high">🔴 High</option>
+        <option value="medium">🟡 Medium</option>
+        <option value="low">🟢 Low</option>
+      </select>
+      <input type="date" id="editDueDate">
+      <div class="modal-actions">
+        <button id="editCancel" class="secondary-btn">Cancel</button>
+        <button id="editSave" class="primary-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
